@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff; /* Minimal Crisp White */
   --foreground: #18181b; /* Deep Zinc / Slate Charcoal */
@@ -41,6 +43,14 @@
   --color-maroon-dark: var(--color-maroon-dark);
   --color-gold: var(--color-gold);
   --color-gold-light: var(--color-gold-light);
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {

@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Smart MoM Generator - AI-Powered Minutes of the Meeting",
-  description: "Transform unorganized meeting notes and .docx files into professional, structured Minutes of the Meeting (MoM) in seconds using Gemini AI.",
+  title: "SSG Secretariat - Legislative Minutes & Session Workspace",
+  description: "Official Supreme Student Government (SSG) Secretariat portal for structuring, recording, and generating legislative meeting minutes and documentation.",
 };
 
 export default function RootLayout({
@@ -25,6 +25,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>

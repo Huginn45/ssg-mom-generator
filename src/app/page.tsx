@@ -265,7 +265,8 @@ B. Campus Operations and Advisory Resolution:
   }, []);
 
   const toggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    const isCurrentlyDark = document.documentElement.classList.contains('dark');
+    const nextTheme = isCurrentlyDark ? 'light' : 'dark';
     setTheme(nextTheme);
     localStorage.setItem('theme', nextTheme);
     if (nextTheme === 'dark') {
@@ -1862,7 +1863,7 @@ B. Campus Operations and Advisory Resolution:
           </div>
 
           {/* Middle Navigation Buttons */}
-          <div className="flex md:flex-col gap-2 md:gap-3 w-full">
+          <div className="flex md:flex-col gap-1.5 md:gap-3 shrink-0 md:w-full">
             <button 
               type="button"
               onClick={() => setActiveSidebarTab('workspace')} 
@@ -1911,7 +1912,7 @@ B. Campus Operations and Advisory Resolution:
           </div>
 
           {/* Bottom Actions */}
-          <div className="flex md:flex-col items-center gap-2 md:gap-3 mt-auto w-full">
+          <div className="flex md:flex-col items-center gap-1.5 md:gap-3 ml-auto md:ml-0 md:mt-auto shrink-0 md:w-full">
             {/* Collapse/Expand Drawer Toggle (Desktop Only) */}
             <button 
               type="button"
@@ -2289,8 +2290,8 @@ B. Campus Operations and Advisory Resolution:
                     <div className="bg-red-50 dark:bg-red-950/40 p-2.5 rounded-full text-red-700 dark:text-red-400 border border-red-200/50 dark:border-red-900/40">
                       <FileAudio className="h-5 w-5" />
                     </div>
-                    <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">AI File Transcription</span>
-                    <span className="text-[10px] text-zinc-500 text-center max-w-[250px]">Upload meeting audio (MP3/WAV/M4A) to transcribe with Gemini AI.</span>
+                    <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Audio File Transcription</span>
+                    <span className="text-[10px] text-zinc-500 text-center max-w-[250px]">Upload meeting audio (MP3/WAV/M4A) to transcribe directly into session notes.</span>
                     <button 
                       type="button"
                       onClick={() => audioInputRef.current?.click()} 
