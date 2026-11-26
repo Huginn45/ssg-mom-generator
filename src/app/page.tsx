@@ -1855,11 +1855,20 @@ B. Campus Operations and Advisory Resolution:
         <aside className="w-full md:w-16 hover:md:w-56 bg-white dark:bg-zinc-950 border-b md:border-b-0 md:border-r border-zinc-200 dark:border-zinc-800 flex md:flex-col items-center justify-around md:justify-start py-3 md:py-6 gap-3 md:gap-5 shrink-0 z-30 md:h-full group transition-all duration-300 ease-in-out overflow-hidden px-3 shadow-xs">
           
           {/* Top Logo */}
-          <div className="hidden md:flex items-center w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-2.5 rounded-xl shadow-xs mb-2 whitespace-nowrap">
-            <FileText className="h-5 w-5 shrink-0 text-red-700 dark:text-red-400" />
-            <span className="ml-3 text-xs font-bold font-sans tracking-wider text-zinc-900 dark:text-zinc-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-0 group-hover:w-auto overflow-hidden">
-              SSG <span className="text-red-700 dark:text-red-400 font-extrabold">SECRETARIAT</span>
-            </span>
+          <div className="flex items-center bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-1.5 md:p-2 rounded-xl shadow-xs md:mb-2 whitespace-nowrap overflow-hidden shrink-0 md:w-full">
+            <img 
+              src="/ssg-logo.png" 
+              alt="Supreme Student Government - CTU Argao Campus" 
+              className="h-7 w-7 rounded-full shrink-0 object-contain shadow-2xs" 
+            />
+            <div className="ml-2.5 flex flex-col opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-0 group-hover:w-auto overflow-hidden leading-tight">
+              <span className="text-xs font-bold font-sans tracking-wider text-zinc-900 dark:text-zinc-100">
+                SSG <span className="text-red-700 dark:text-red-400 font-extrabold">SECRETARIAT</span>
+              </span>
+              <span className="text-[9px] font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-tight truncate">
+                CTU Argao Campus
+              </span>
+            </div>
           </div>
 
           {/* Middle Navigation Buttons */}
@@ -2459,6 +2468,26 @@ B. Campus Operations and Advisory Resolution:
               activeTab === 'preview' ? (
                 // Styled Markdown Viewer in Clean Paper Sheet
                 <div className="max-w-4xl mx-auto bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 md:p-12 shadow-sm space-y-6">
+                  {/* Official Institutional Letterhead Header */}
+                  <div className="flex items-center gap-4 pb-6 border-b border-zinc-200 dark:border-zinc-800">
+                    <img 
+                      src="/ssg-logo.png" 
+                      alt="Supreme Student Government - CTU Argao Campus" 
+                      className="h-16 w-16 rounded-full object-contain shrink-0 shadow-2xs" 
+                    />
+                    <div className="flex flex-col">
+                      <span className="text-[11px] font-bold tracking-wider uppercase text-red-800 dark:text-red-400 font-sans">
+                        Supreme Student Government
+                      </span>
+                      <span className="text-sm font-extrabold text-zinc-900 dark:text-zinc-100 uppercase tracking-wide">
+                        Cebu Technological University – Argao Campus
+                      </span>
+                      <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">
+                        Office of the Secretariat • Official Legislative Minutes & Records
+                      </span>
+                    </div>
+                  </div>
+
                   {attendanceTally && (
                     <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-2xs space-y-3">
                        <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2">
@@ -2528,8 +2557,12 @@ B. Campus Operations and Advisory Resolution:
             ) : (
               // Empty State Placeholder
               <div className="h-full flex flex-col items-center justify-center text-center p-6">
-                <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 rounded-2xl mb-4 relative shadow-xs group hover:border-zinc-350 dark:hover:border-zinc-700 transition">
-                  <FileText className="h-10 w-10 text-zinc-400 group-hover:text-red-700 dark:group-hover:text-red-400 transition" />
+                <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-3 rounded-2xl mb-4 relative shadow-xs group hover:border-zinc-350 dark:hover:border-zinc-700 transition">
+                  <img 
+                    src="/ssg-logo.png" 
+                    alt="Supreme Student Government - CTU Argao Emblem" 
+                    className="h-16 w-16 rounded-full object-contain group-hover:scale-105 transition-transform" 
+                  />
                 </div>
                 <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">No Minutes Generated Yet</h3>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-sm mt-1.5 leading-relaxed">

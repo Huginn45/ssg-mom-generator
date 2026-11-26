@@ -347,9 +347,12 @@
         <!-- Far-Left Navigation Sidebar (w-16 Default, hover expands to w-56 with text names) -->
         <aside class="w-full md:w-16 hover:md:w-56 bg-white dark:bg-[#150709] border-b md:border-b-0 md:border-r border-zinc-200 dark:border-white/5 flex md:flex-col items-center justify-around md:justify-start py-3 md:py-6 gap-3 md:gap-6 shrink-0 z-30 shadow-sm md:h-screen md:min-h-screen group transition-all duration-300 ease-in-out overflow-hidden px-3">
             <!-- Top Logo -->
-            <div class="hidden md:flex items-center w-full bg-zinc-50 dark:bg-white/10 p-2.5 rounded-xl border border-zinc-200 dark:border-white/10 mb-2 whitespace-nowrap">
-                <i data-lucide="scroll-text" class="h-5 w-5 text-red-600 shrink-0"></i>
-                <span class="ml-3 text-xs font-bold font-outfit tracking-wide text-zinc-900 dark:text-zinc-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-0 group-hover:w-auto overflow-hidden uppercase">SSG <span class="text-red-600">SECRETARIAT</span></span>
+            <div class="flex items-center w-full bg-zinc-50 dark:bg-white/10 p-1.5 md:p-2 rounded-xl border border-zinc-200 dark:border-white/10 mb-2 whitespace-nowrap overflow-hidden shrink-0">
+                <img src="ssg-logo.png" alt="SSG CTU Argao Logo" class="h-7 w-7 rounded-full object-contain shrink-0 shadow-sm" />
+                <div class="ml-2.5 flex flex-col opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-0 group-hover:w-auto overflow-hidden leading-tight">
+                    <span class="text-xs font-bold font-outfit tracking-wide text-zinc-900 dark:text-zinc-100 uppercase">SSG <span class="text-red-600">SECRETARIAT</span></span>
+                    <span class="text-[9px] font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-tight truncate">CTU Argao Campus</span>
+                </div>
             </div>
 
             <!-- Middle Navigation Buttons -->
@@ -664,10 +667,8 @@
                 
                 <!-- Empty State Placeholder -->
                 <div id="empty-state" class="h-full flex flex-col items-center justify-center text-center p-8 animate-fade-in">
-                    <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 p-5 rounded-2xl mb-4 shadow-sm">
-                        <div class="h-12 w-12 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/40 flex items-center justify-center mx-auto">
-                            <i data-lucide="sparkles" class="h-6 w-6 text-red-600"></i>
-                        </div>
+                    <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 p-3 rounded-2xl mb-4 shadow-sm group hover:border-zinc-400 transition">
+                        <img src="ssg-logo.png" alt="SSG CTU Argao Emblem" class="h-16 w-16 rounded-full object-contain mx-auto group-hover:scale-105 transition-transform" />
                     </div>
                     <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 font-outfit uppercase tracking-wider">No Minutes Generated Yet</h3>
                     <p class="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mt-2 leading-relaxed">
@@ -701,6 +702,22 @@
                             <div class="h-3.5 bg-zinc-150 dark:bg-zinc-850 rounded-md w-5/6"></div>
                             <div class="h-3.5 bg-zinc-150 dark:bg-zinc-850 rounded-md w-4/6"></div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Institutional Header Card -->
+                <div id="institutional-header" class="hidden mb-6 flex items-center gap-4 pb-6 border-b border-zinc-200 dark:border-white/10 font-sans">
+                    <img src="ssg-logo.png" alt="Supreme Student Government - CTU Argao Campus" class="h-16 w-16 rounded-full object-contain shrink-0 shadow-sm" />
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-bold tracking-wider uppercase text-red-700 dark:text-red-400">
+                            Supreme Student Government
+                        </span>
+                        <span class="text-sm font-extrabold text-zinc-900 dark:text-zinc-100 uppercase tracking-wide">
+                            Cebu Technological University – Argao Campus
+                        </span>
+                        <span class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">
+                            Office of the Secretariat • Official Legislative Minutes & Records
+                        </span>
                     </div>
                 </div>
 
@@ -1464,6 +1481,7 @@ Crucially, you must preserve 100% of the facts, discussions, decisions, suggesti
                 document.getElementById('empty-state').classList.add('hidden');
                 document.getElementById('preview-container').classList.add('hidden');
                 document.getElementById('edit-container').classList.add('hidden');
+                document.getElementById('institutional-header').classList.add('hidden');
             } else {
                 btn.removeAttribute('disabled');
                 btn.innerHTML = `<i data-lucide="sparkles" class="h-4 w-4 text-red-500"></i><span>Generate structured MoM</span>`;
@@ -1524,6 +1542,7 @@ Crucially, you must preserve 100% of the facts, discussions, decisions, suggesti
                 tabEdit.removeAttribute('disabled');
 
                 document.getElementById('empty-state').classList.add('hidden');
+                document.getElementById('institutional-header').classList.remove('hidden');
                 setActiveTab(activeTab);
                 calculateAttendanceTally(minutes);
             } else {
@@ -1536,7 +1555,9 @@ Crucially, you must preserve 100% of the facts, discussions, decisions, suggesti
 
                 document.getElementById('preview-container').classList.add('hidden');
                 document.getElementById('edit-container').classList.add('hidden');
+                document.getElementById('institutional-header').classList.add('hidden');
                 document.getElementById('attendance-tally-card').classList.add('hidden');
+                document.getElementById('institutional-header').classList.add('hidden');
                 if (!isGenerating) {
                     document.getElementById('empty-state').classList.remove('hidden');
                 }
