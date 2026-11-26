@@ -15,6 +15,14 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "SSG Secretariat - Legislative Minutes & Session Workspace",
   description: "Official Supreme Student Government (SSG) Secretariat portal for structuring, recording, and generating legislative meeting minutes and documentation.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/ssg-logo.png", type: "image/png" }
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({
